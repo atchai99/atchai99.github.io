@@ -255,19 +255,32 @@
   }
 
   /* ---------- skills ---------- */
-  .grid2 { display: grid; gap: 2rem; }
-  @media (min-width: 768px) { .grid2 { grid-template-columns: 1fr 1fr; } }
-  .cat-head { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
-  .cat-head b { font-weight: 700; }
-  .cat-head .pri { font-size: .875rem; }
-  .sk { margin-bottom: 1rem; }
-  .sk-top { display: flex; justify-content: space-between; margin-bottom: .25rem; }
-  .sk-top span:first-child { font-size: .875rem; line-height: 1.25rem; }
-  .sk-top span:last-child { font-size: .75rem; line-height: 1rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-  .bar { height: .75rem; background: var(--muted); border: 1px solid var(--border); overflow: hidden; }
-  .fill { height: 100%; width: var(--lvl); background: linear-gradient(to right, var(--primary), var(--accent)); }
-  .js .fill { width: 0; transition: width 1s var(--ease-out) var(--bd, 0s); }
-  .js .fill.on { width: var(--lvl); }
+  /* one card per kind of role: sprite, plain skill list, where it was used */
+  .tracks { display: grid; gap: 1.5rem; }
+  @media (min-width: 1024px) { .tracks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .track { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+  .track-head { display: flex; align-items: center; gap: 1rem; }
+  .track-cmd { font-size: .75rem; line-height: 1rem; color: var(--muted-foreground); margin-bottom: .25rem; }
+  .track h3 { font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; }
+  .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .skill-list li {
+    padding: .25rem .6rem; font-size: .75rem; line-height: 1rem;
+    background: var(--muted); border: 1px solid var(--border); border-radius: var(--radius);
+    transition: border-color .25s, color .25s, transform .25s;
+  }
+  .skill-list li:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+  .js .track .skill-list li { opacity: 0; }
+  .js .track.on .skill-list li { animation: chipin .35s var(--ease) both; animation-delay: calc(.35s + var(--i, 0) * 45ms); }
+  @keyframes chipin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .track-used { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .75rem; line-height: 1.15rem; color: var(--muted-foreground); }
+
+  /* skill sprites: robot scans and talks, kanban card moves to done, server LEDs blink */
+  .look { animation: look 2.4s steps(1, end) infinite; }
+  @keyframes look { 0% { transform: translateX(0); } 25% { transform: translateX(1px); } 50% { transform: translateX(2px); } 75% { transform: translateX(1px); } }
+  .mover { animation: mover 3.6s steps(1, end) infinite; }
+  @keyframes mover { 0% { transform: translateX(0); } 33% { transform: translateX(5px); } 66% { transform: translateX(10px); } }
+  .blip { animation: blip 1.2s steps(1, end) infinite; }
+  @keyframes blip { 0% { transform: translateX(0); } 20% { transform: translateX(1px); } 40% { transform: translateX(2px); } 60% { transform: translateX(3px); } 80% { transform: translateX(4px); } }
 
   /* ---------- projects ---------- */
   .stack { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -385,7 +398,6 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js [data-r] { opacity: 1; transform: none; transition: none; }
-    .js .fill { width: var(--lvl); transition: none; }
     .cur, .bob, .fadein, .up10, .late, #face, .face-btn:active #face { animation: none; }
     .bg-fx { display: none; }
     .sprite svg * { animation: none !important; }
@@ -497,8 +509,56 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap w-6xl" data-r>
-      <h2><span class="pri">&gt;</span> Technical Skills<span class="cur"></span></h2>
-      <div class="grid2" id="skillgrid"></div>
+      <h2><span class="pri">&gt;</span> Skills<span class="cur"></span></h2>
+      <div class="tracks">
+        <div class="card track" data-r="l">
+          <div class="track-head">
+            <div class="sprite" data-sprite="robot" aria-hidden="true"></div>
+            <div>
+              <p class="track-cmd"><span class="pri">$</span> ls skills/ml/</p>
+              <h3>ML / Applied ML</h3>
+            </div>
+          </div>
+          <ul class="skill-list">
+            <li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>OpenCV</li><li>NumPy</li><li>Pandas</li>
+            <li>Computer Vision</li><li>NLP</li><li>LLM Applications</li><li>Agentic AI · LangGraph</li>
+            <li>RAG · ChromaDB</li><li>Model Evaluation</li><li>Bias &amp; Drift Detection</li>
+            <li>Feature Engineering</li><li>Statistical Analysis</li>
+          </ul>
+          <p class="track-used"><span class="pri">used in:</span> AquaVision · MindBridge · TalentIQ · model audits at Kednus</p>
+        </div>
+        <div class="card track" data-r="u30" style="--dl:.1s">
+          <div class="track-head">
+            <div class="sprite" data-sprite="kanban" aria-hidden="true"></div>
+            <div>
+              <p class="track-cmd"><span class="pri">$</span> ls skills/product/</p>
+              <h3>Product Management</h3>
+            </div>
+          </div>
+          <ul class="skill-list">
+            <li>Stakeholder Communication</li><li>Cross-team Collaboration</li><li>Team Leadership</li>
+            <li>Rules → Measurable Specs</li><li>User-focused Problem Solving</li><li>Marketing Strategy</li>
+            <li>Workshop &amp; Curriculum Design</li><li>Technical Training</li><li>Public Speaking</li>
+          </ul>
+          <p class="track-used"><span class="pri">used in:</span> AquaRobotics team lead · IEEE YESS marketing (₹10 lakh) · COMSOC workshops · TENCON talk</p>
+        </div>
+        <div class="card track" data-r="r" style="--dl:.2s">
+          <div class="track-head">
+            <div class="sprite" data-sprite="server" aria-hidden="true"></div>
+            <div>
+              <p class="track-cmd"><span class="pri">$</span> ls skills/solutions/</p>
+              <h3>Tech Solutions / IT</h3>
+            </div>
+          </div>
+          <ul class="skill-list">
+            <li>Troubleshooting</li><li>Root-cause Debugging</li><li>REST APIs · Flask · FastAPI</li>
+            <li>SQL · SQLite</li><li>Git</li><li>AWS</li><li>Workflow Automation · n8n</li>
+            <li>Power BI Dashboards</li><li>Data Privacy · FERPA</li><li>AI Compliance · EU AI Act · ISO 42001</li>
+            <li>Audit-ready Reporting</li>
+          </ul>
+          <p class="track-used"><span class="pri">used in:</span> Gen-Ed fixes at Illinois Wesleyan · audit automation at Kednus</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -673,13 +733,6 @@
 
 <script>
 (function () {
-  // Skill levels are self-ratings: edit freely.
-  var SKILLS = [
-    { title: "Languages & Frameworks", skills: [["Python", 90], ["SQL", 85], ["FastAPI", 80], ["Flask", 80]] },
-    { title: "ML / Computer Vision", skills: [["PyTorch", 82], ["OpenCV", 82], ["Pandas", 88], ["NumPy", 88], ["TensorFlow", 75], ["Matplotlib", 85]] },
-    { title: "Cloud & Platforms", skills: [["Jupyter Notebook", 90], ["Git", 85], ["AWS", 72], ["n8n", 78], ["Power BI", 68]] },
-    { title: "Specializations", skills: [["Agentic AI Workflows", 86], ["Computer Vision", 85], ["Feature Engineering", 85], ["Statistical Analysis", 82], ["Model Evaluation", 84], ["Anomaly Detection", 78]] }
-  ];
   var ROLES = ["Programmer", "ML Engineer", "Data Scientist", "AI Researcher", "Creator", "Recreational Tennis Player"];
   var GREETINGS = [["Hello", "en"], ["Bonjour", "fr"], ["Привет", "ru"], ["你好", "zh"], ["नमस्कारः", "sa"], ["வணக்கம்", "ta"], ["مرحباً", "ar"]];
 
@@ -687,16 +740,10 @@
   var root = document.documentElement;
   if (!reduce) root.classList.add("js");
 
-  // build skill cards
-  var grid = document.getElementById("skillgrid");
-  grid.innerHTML = SKILLS.map(function (c, t) {
-    return '<div class="card" data-r="' + (t % 2 === 0 ? "l" : "r") + '" style="--dl:' + (t * 0.1) + 's">' +
-      '<div class="cat-head"><span class="pri">$</span><b>' + c.title + '</b></div>' +
-      c.skills.map(function (s, r) {
-        return '<div class="sk"><div class="sk-top"><span>' + s[0] + '</span><span>' + s[1] + '%</span></div>' +
-          '<div class="bar"><div class="fill" style="--lvl:' + s[1] + '%;--bd:' + (r * 0.1) + 's"></div></div></div>';
-      }).join("") + '</div>';
-  }).join("");
+  // stagger each skill chip as its card comes into view
+  document.querySelectorAll(".skill-list").forEach(function (ul) {
+    Array.prototype.forEach.call(ul.children, function (li, i) { li.style.setProperty("--i", i); });
+  });
 
   // ---------- project sprites: same pixel palette as the face (G frame, C fill, W dark, H mid, N shade, E bright, L glint) ----------
   function pixels(rows, dx, dy) {
@@ -775,7 +822,66 @@
         ".GCCHHHHCCG.",
         ".GGCCCCCCGG.",
         "...GGGGGG..."
-      ]) + dot("pL", 2, 3) + dot("pL", 3, 2) + "</g>" }
+      ]) + dot("pL", 2, 3) + dot("pL", 3, 2) + "</g>" },
+    // skills: ML robot glances side to side and "talks"; antenna blinks
+    robot: { box: [0, 0, 14, 14], art:
+      '<g class="sp-bob">' + pixels([
+        "......GG......",
+        "......GG......",
+        "..GGGGGGGGGG..",
+        ".GCCCCCCCCCCG.",
+        "GGCWWWCCWWWCGG",
+        "GGCWWWCCWWWCGG",
+        ".GCCCCCCCCCCG.",
+        ".GCCWWWWWWCCG.",
+        ".GCCCCCCCCCCG.",
+        "..GGGGGGGGGG..",
+        "....GGGGGG....",
+        ".GGGGGGGGGGGG.",
+        ".GCCCHCCHCCCG.",
+        ".GGGGGGGGGGGG."
+      ]) +
+      '<rect class="pE look" x="3" y="4" width="1" height="2"/><rect class="pE look" x="8" y="4" width="1" height="2"/>' +
+      dot("pE spark", 6, 0, 0) + dot("pE spark", 7, 0, 0) +
+      dot("pG spark", 4, 7, 0.2) + dot("pG spark", 5, 7, 0.5) + dot("pG spark", 6, 7, 0.8) +
+      dot("pG spark", 7, 7, 1.1) + dot("pG spark", 8, 7, 1.4) + dot("pG spark", 9, 7, 1.7) + "</g>" },
+    // skills: product kanban, a card travels to do -> doing -> done
+    kanban: { box: [0, 0, 16, 12], art:
+      pixels([
+        "GGGGGGGGGGGGGGGG",
+        "GHHHHGHHHHGHHHHG",
+        "GGGGGGGGGGGGGGGG",
+        "G....G....G....G",
+        "G.CC.G....G.CC.G",
+        "G....G.CC.G....G",
+        "G.CC.G....G.CC.G",
+        "G....G.CC.G....G",
+        "G....G....G....G",
+        "G....G....G....G",
+        "G....G....G....G",
+        "GGGGGGGGGGGGGGGG"
+      ]) + '<rect class="pE mover" x="2" y="9" width="2" height="1"/>' },
+    // skills: solutions server rack, LEDs blink and a packet runs along a slot
+    server: { box: [0, 0, 12, 14], art:
+      pixels([
+        "GGGGGGGGGGGG",
+        "GCCCCCCCCCCG",
+        "GCWWWWWCCCCG",
+        "GCCCCCCCCCCG",
+        "GGGGGGGGGGGG",
+        "GCCCCCCCCCCG",
+        "GCWWWWWCCCCG",
+        "GCCCCCCCCCCG",
+        "GGGGGGGGGGGG",
+        "GCCCCCCCCCCG",
+        "GCWWWWWCCCCG",
+        "GCCCCCCCCCCG",
+        "GGGGGGGGGGGG",
+        ".GG......GG."
+      ]) +
+      dot("pG spark", 8, 2, 0) + dot("pG spark", 10, 2, 0.9) + dot("pG spark", 8, 6, 1.5) +
+      dot("pG spark", 10, 6, 0.4) + dot("pG spark", 8, 10, 2.0) + dot("pG spark", 10, 10, 1.2) +
+      '<rect class="pE blip" x="2" y="6" width="1" height="1"/>' }
   };
   document.querySelectorAll(".sprite[data-sprite]").forEach(function (el) {
     var s = SPRITES[el.getAttribute("data-sprite")];
@@ -1080,7 +1186,7 @@
   })();
 
   // reveal on scroll, once
-  var targets = document.querySelectorAll("[data-r], .fill");
+  var targets = document.querySelectorAll("[data-r]");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
